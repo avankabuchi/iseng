@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semangat Kuliah & Dokter, Naifa!</title>
+    <style>
+        /* CSS (Tidak Berubah dari sebelumnya, hanya untuk referensi) */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f8f7; 
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            transition: background-color 0.5s ease;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+
+        h1 {
+            color: #007bff; 
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h2 {
+            color: #28a745; 
+            margin-top: 5px;
+            font-size: 1.5em;
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            background-color: #ffc107; 
+            color: #333;
+            border: none;
+            padding: 12px 25px;
+            margin: 10px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.3s;
+            box-shadow: 0 4px #e0a800;
+        }
+
+        .cta-button:hover {
+            background-color: #e0a800;
+            transform: translateY(-2px);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px #e0a800;
+        }
+
+        #message-box {
+            min-height: 150px;
+            padding: 20px;
+            border: 2px dashed #007bff;
+            border-radius: 10px;
+            margin-top: 20px;
+            background-color: #e9f7ff; 
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        #message-box.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .stetoscope-icon {
+            font-size: 3em;
+            color: #dc3545; 
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        /* Keyframes untuk Animasi */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translate3d(0, -20%, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .whatsapp-link {
+            display: inline-block;
+            background-color: #25D366; /* Warna WhatsApp */
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: background-color 0.3s;
+        }
+
+        .whatsapp-link:hover {
+            background-color: #1DA851;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="stetoscope-icon">🩺</div>
+    <h1>Untuk Naifa, Calon Dokter Hebat!</h1>
+    <h2>SEMANGAT KULIAH & SEMANGAT MERAIH CITA-CITA!</h2>
+
+    <p>Hai Naifa! Ingat, setiap langkah kecil yang kamu ambil di perkuliahan adalah langkah besar menuju impianmu mengenakan jas putih dan menjadi penolong banyak orang.</p>
+    <p>Saat kamu merasa lelah, tekan tombol di bawah ini untuk mendapatkan suntikan semangat dan melihat masa depan yang menantimu!</p>
+
+    <button class="cta-button" onclick="showMessage('kuliah')">Semangat Kuliah!</button>
+    <button class="cta-button" onclick="showMessage('dokter')">Semangat Jadi Dokter!</button>
+
+    <div id="message-box">
+        <p id="dynamic-message">Tekan tombol di atas untuk memulai perjalanan semangatmu!</p>
+    </div>
+
+    <a id="whatsapp-final-link" class="whatsapp-link" href="#" target="_blank" style="display: none;">
+        **Balas Pesan Ini ke Mas Avan** </a>
+</div>
+
+<script>
+    // JavaScript untuk Interaktivitas
+
+    const messageBox = document.getElementById('message-box');
+    const dynamicMessage = document.getElementById('dynamic-message');
+    const whatsappLink = document.getElementById('whatsapp-final-link');
+    const myNumber = "6285794444137"; // Format Internasional: 62 di depan, tanpa 0
+    
+    // Pesan yang akan otomatis terkirim ke WhatsApp Anda
+    const thankYouMessage = "Terima kasih Mas Avan"; 
+
+    function showMessage(type) {
+        let message = "";
+
+        if (type === 'kuliah') {
+            message = "📚 **Semangat Kuliah!** Ingatlah, ilmu yang kamu dapatkan hari ini akan menjadi bekal terkuatmu untuk menolong sesama di masa depan. Fokus dan nikmati prosesnya, ya! Setiap materi adalah fondasi untuk keahlianmu kelak.";
+            messageBox.style.borderColor = '#007bff';
+            messageBox.style.backgroundColor = '#e9f7ff';
+        } else if (type === 'dokter') {
+            message = "⚕️ **Semangat Jadi Dokter!** Dunia menantikan sentuhan kasih dan keahlianmu. Bayangkan senyum pasien yang kamu sembuhkan! Mimpi itu sudah di depan mata, Naifa! Teruslah berjuang dengan hati yang tulus.";
+            messageBox.style.borderColor = '#28a745';
+            messageBox.style.backgroundColor = '#e6fff0';
+        }
+
+        dynamicMessage.innerHTML = message;
+
+        // Tampilkan kotak pesan dengan sedikit animasi
+        messageBox.classList.remove('show');
+        setTimeout(() => {
+            messageBox.classList.add('show');
+        }, 50);
+
+        // Buat URL WhatsApp dengan pesan "Terima kasih Mas Avan"
+        const encodedMessage = encodeURIComponent(thankYouMessage);
+        const whatsappURL = `https://wa.me/${myNumber}?text=${encodedMessage}`;
+
+        // Tampilkan tombol WhatsApp
+        whatsappLink.href = whatsappURL;
+        whatsappLink.style.display = 'inline-block';
+    }
+
+    // Pesan awal
+    setTimeout(() => {
+        messageBox.classList.add('show');
+    }, 100);
+
+</script>
+
+</body>
+</html>
